@@ -8,7 +8,7 @@
 }:
 
 let
-  version = "15.2.0";
+  version = "16.0.0";
 in
 rustPlatform.buildRustPackage {
   pname = "ripgrep";
@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage {
     owner = "BurntSushi";
     repo = "ripgrep";
     rev = version;
-    hash = "sha256-BsSIbZwB6s8i3dDTRYJ1EdVbJmiO0oxcLu6qiYlPkOI=";
+    hash = "sha256-EW+k5vMcWYUdaTKpcyZcXj9DgIfsiesuJPrOD+5O/O8=";
   };
 
-  cargoHash = "sha256-AqizStE9ICd6mNDZWdeXg6dHuTiY+B0TNauQQYWUa84=";
+  cargoHash = "sha256-jq74hAlDGhkKHKkiLezAwnR0UDKc7Ydt3KYdMajagz4=";
 
   nativeBuildInputs = [
     asciidoctor

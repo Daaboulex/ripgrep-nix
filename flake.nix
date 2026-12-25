@@ -30,16 +30,21 @@
         {
           packages.default = pkgs.callPackage ./package.nix { };
 
-          # Runtime smoke test expressed as a flake check (built by
-          # nix flake check / nix-fast-build) — no bespoke CI verify step.
-          checks.smoke = pkgs.runCommand "ripgrep-smoke" { } ''
-            ${self'.packages.default}/bin/rg --version
-            if ! ${self'.packages.default}/bin/rg --pcre2-version; then
-              echo "rg was built without PCRE2, so -P does not work"
-              exit 1
-            fi
-            touch "$out"
-          '';
+          checks.smoke =
+            pkgs.runCommand "ripgrep-smoke" { nativeBuildInputs = [ self'.packages.default ]; }
+              ''
+                printf 'abc\nbcd\n(a(aa)aa)\n' >text
+                [ "$(rg --line-number '^b.d$' text)" = "2:bcd" ]
+                [ "$(rg --line-number --pcre2 '\((a*|(?R))*\)' text)" = "3:(a(aa)aa)" ]
+                for file in man/man1/rg.1.gz bash-completion/completions/rg.bash \
+                  fish/vendor_completions.d/rg.fish zsh/site-functions/_rg; do
+                  if [ ! -s "${self'.packages.default}/share/$file" ]; then
+                    echo "the package has no share/$file"
+                    exit 1
+                  fi
+                done
+                touch "$out"
+              '';
         };
 
       flake.overlays.default = final: _prev: {

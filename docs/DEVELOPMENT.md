@@ -13,9 +13,9 @@ whose base module `flake.nix` imports.
 
 ## Checks
 
-`flake.nix` declares one check of its own, `smoke`. It runs `rg --version` and
-`rg --pcre2-version` from the built package, so a build without PCRE2 fails,
-and `nix flake check` builds it.
+`flake.nix` declares one check of its own, `smoke`, which `nix flake check`
+builds. It searches a file with the default engine and with PCRE2, so a build
+without PCRE2 fails, and it fails when the man page or a completion is missing.
 
 The CI workflow is [.github/workflows/ci.yml](../.github/workflows/ci.yml).
 

@@ -2,7 +2,6 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
-  asciidoctor,
   installShellFiles,
   pcre2,
 }:
@@ -23,19 +22,19 @@ rustPlatform.buildRustPackage {
 
   cargoHash = "sha256-jq74hAlDGhkKHKkiLezAwnR0UDKc7Ydt3KYdMajagz4=";
 
-  nativeBuildInputs = [
-    asciidoctor
-    installShellFiles
-  ];
+  nativeBuildInputs = [ installShellFiles ];
 
   buildInputs = [ pcre2 ];
 
   buildFeatures = [ "pcre2" ];
 
   postInstall = ''
-    installManPage $releaseDir/build/ripgrep-*/out/rg.1
-    installShellCompletion $releaseDir/build/ripgrep-*/out/rg.{bash,fish}
-    installShellCompletion --zsh $releaseDir/build/ripgrep-*/out/_rg
+    $out/bin/rg --generate man >rg.1
+    installManPage rg.1
+    installShellCompletion --cmd rg \
+      --bash <($out/bin/rg --generate complete-bash) \
+      --fish <($out/bin/rg --generate complete-fish) \
+      --zsh <($out/bin/rg --generate complete-zsh)
   '';
 
   meta = with lib; {

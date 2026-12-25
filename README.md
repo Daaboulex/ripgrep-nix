@@ -9,9 +9,9 @@ regex pattern.
 enabled. If you want ripgrep in a NixOS config, prefer `pkgs.ripgrep` from
 nixpkgs.
 
-The flake declares two systems, `x86_64-linux` and `aarch64-linux`. The only
-test of the built program is that `rg --version` runs and that it was built
-with PCRE2. Nothing here tests a search.
+The flake declares two systems, `x86_64-linux` and `aarch64-linux`. A check
+searches a file with the default engine and with PCRE2, and sees that the man
+page and the completions are there.
 
 ## What you get
 

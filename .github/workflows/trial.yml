@@ -1,0 +1,23 @@
+name: Trial
+on:
+  push:
+    branches: [trial/workflows]
+
+permissions: {}
+
+jobs:
+  update:
+    permissions:
+      contents: write
+      issues: write
+    uses: Daaboulex/nix-packaging-standard/.github/workflows/package-update.yml@trial/least-privilege
+    with:
+      cadence: daily
+  maintenance:
+    needs: update
+    permissions:
+      contents: write
+      issues: write
+    uses: Daaboulex/nix-packaging-standard/.github/workflows/package-maintenance.yml@trial/least-privilege
+    with:
+      cadence: daily

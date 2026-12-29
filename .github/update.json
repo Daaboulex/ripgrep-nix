@@ -10,10 +10,6 @@
     "hash",
     "cargoHash"
   ],
-  "verify": {
-    "binary": "rg",
-    "args": "--version"
-  },
   "description": "ripgrep packaged for NixOS - fast recursive line-oriented grep replacement, built from source",
   "topics": [
     "nix",

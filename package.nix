@@ -4,6 +4,7 @@
   fetchFromGitHub,
   installShellFiles,
   pcre2,
+  versionCheckHook,
 }:
 
 let
@@ -36,6 +37,9 @@ rustPlatform.buildRustPackage {
       --fish <($out/bin/rg --generate complete-fish) \
       --zsh <($out/bin/rg --generate complete-zsh)
   '';
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
   meta = with lib; {
     description = "Fast line-oriented search tool (grep replacement)";

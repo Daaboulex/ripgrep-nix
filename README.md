@@ -5,9 +5,10 @@ source. ripgrep, by [Andrew Gallant (BurntSushi)](https://github.com/BurntSushi)
 is a fast line-oriented search tool that recursively searches directories for a
 regex pattern.
 
-`nixpkgs` already ships `pkgs.ripgrep` at the same upstream version with PCRE2
-enabled. If you want ripgrep in a NixOS config, prefer `pkgs.ripgrep` from
-nixpkgs.
+`nixpkgs` ships `pkgs.ripgrep` at the same upstream version with PCRE2 enabled.
+This one also brings the programs that `rg --search-zip` starts to search in
+compressed files. nixpkgs' looks for them on `PATH`. If you do not need that,
+prefer `pkgs.ripgrep`.
 
 The flake declares two systems, `x86_64-linux` and `aarch64-linux`. A check
 searches a file with the default engine and with PCRE2, and sees that the man
@@ -16,6 +17,7 @@ page and the completions are there.
 ## What you get
 
 The `rg` program, its man page, and shell completions for bash, fish and zsh.
+brotli, bzip2, gzip, lz4, xz and zstd come with it for `rg --search-zip`.
 
 ## Install
 

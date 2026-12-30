@@ -5,6 +5,9 @@
     "owner": "BurntSushi",
     "repo": "ripgrep"
   },
+  "alsoInNixpkgs": {
+    "ripgrep": "Brings the six programs rg --search-zip starts, which nixpkgs' ripgrep looks for on PATH."
+  },
   "packageFile": "package.nix",
   "hashes": [
     "hash",

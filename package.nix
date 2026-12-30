@@ -3,7 +3,15 @@
   rustPlatform,
   fetchFromGitHub,
   installShellFiles,
+  makeBinaryWrapper,
+  pkg-config,
   pcre2,
+  brotli,
+  bzip2,
+  gzip,
+  lz4,
+  xz,
+  zstd,
   versionCheckHook,
 }:
 
@@ -23,13 +31,28 @@ rustPlatform.buildRustPackage {
 
   cargoHash = "sha256-jq74hAlDGhkKHKkiLezAwnR0UDKc7Ydt3KYdMajagz4=";
 
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    installShellFiles
+    makeBinaryWrapper
+    pkg-config
+  ];
 
   buildInputs = [ pcre2 ];
 
   buildFeatures = [ "pcre2" ];
 
+  # why: without the program for a format, `rg -z` reads the compressed bytes and reports no match
   postInstall = ''
+    wrapProgram $out/bin/rg --suffix PATH : ${
+      lib.makeBinPath [
+        brotli
+        bzip2
+        gzip
+        lz4
+        xz
+        zstd
+      ]
+    }
     $out/bin/rg --generate man >rg.1
     installManPage rg.1
     installShellCompletion --cmd rg \
